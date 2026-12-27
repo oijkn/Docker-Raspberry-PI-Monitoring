@@ -115,7 +115,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "(sum by(instance) (irate(node_cpu_seconds_total{mode!=\"idle\"}[$__rate_interval])) / on(instance) group_left sum by (instance)((irate(node_cpu_seconds_total[$__rate_interval])))) * 100",
+          "expr": "(sum by(instance) (irate(node_cpu_seconds_total{instance=\"${node:raw}\",mode!=\"idle\"}[$__rate_interval])) / on(instance) group_left sum by (instance)((irate(node_cpu_seconds_total{instance=\"${node:raw}\"}[$__rate_interval])))) * 100",
           "hide": false,
           "interval": "",
           "intervalFactor": 1,
@@ -203,7 +203,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "avg(node_load5) /  count(count(node_cpu_seconds_total) by (cpu)) * 100",
+          "expr": "avg(node_load5{instance=\"${node:raw}\"}) /  count(count(node_cpu_seconds_total{instance=\"${node:raw}\"}) by (cpu)) * 100",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -284,7 +284,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "((container_memory_MemTotal_bytes - container_memory_MemFree_bytes) / (container_memory_MemTotal_bytes )) * 100",
+          "expr": "((container_memory_MemTotal_bytes{instance=\"${cadvisor:raw}\"} - container_memory_MemFree_bytes{instance=\"${cadvisor:raw}\"}) / (container_memory_MemTotal_bytes{instance=\"${cadvisor:raw}\"} )) * 100",
           "format": "time_series",
           "hide": true,
           "interval": "",
@@ -301,7 +301,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "100 - ((node_memory_MemAvailable_bytes * 100) / node_memory_MemTotal_bytes)",
+          "expr": "100 - ((node_memory_MemAvailable_bytes{instance=\"${node:raw}\"} * 100) / node_memory_MemTotal_bytes{instance=\"${node:raw}\"})",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -387,7 +387,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "((node_memory_SwapTotal_bytes - node_memory_SwapFree_bytes) / (node_memory_SwapTotal_bytes)) * 100",
+          "expr": "((node_memory_SwapTotal_bytes{instance=\"${node:raw}\"} - node_memory_SwapFree_bytes{instance=\"${node:raw}\"}) / (node_memory_SwapTotal_bytes{instance=\"${node:raw}\"})) * 100",
           "interval": "",
           "intervalFactor": 1,
           "legendFormat": "",
@@ -472,7 +472,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "100 - ((node_filesystem_avail_bytes{mountpoint=\"/\",fstype!=\"rootfs\"} * 100) / node_filesystem_size_bytes{mountpoint=\"/\",fstype!=\"rootfs\"})",
+          "expr": "100 - ((node_filesystem_avail_bytes{instance=\"${node:raw}\",mountpoint=\"/\",fstype!=\"rootfs\"} * 100) / node_filesystem_size_bytes{instance=\"${node:raw}\",mountpoint=\"/\",fstype!=\"rootfs\"})",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -563,7 +563,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "node_thermal_zone_temp{type=\"cpu-thermal\"}",
+          "expr": "node_thermal_zone_temp{instance=\"${node:raw}\",type=\"cpu-thermal\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -647,7 +647,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "count(count(node_cpu_seconds_total) by (cpu))",
+          "expr": "count(count(node_cpu_seconds_total{instance=\"${node:raw}\"}) by (cpu))",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -727,7 +727,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "count(container_last_seen{image=~ \"(.)+\"})",
+          "expr": "count(container_last_seen{instance=\"${cadvisor:raw}\",image=~ \"(.)+\"})",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -808,7 +808,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "node_time_seconds - node_boot_time_seconds",
+          "expr": "node_time_seconds{instance=\"${node:raw}\"} - node_boot_time_seconds{instance=\"${node:raw}\"}",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -892,7 +892,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "node_filesystem_size_bytes{mountpoint=\"/\",fstype!=\"rootfs\"}",
+          "expr": "node_filesystem_size_bytes{instance=\"${node:raw}\",mountpoint=\"/\",fstype!=\"rootfs\"}",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -972,7 +972,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "node_memory_MemTotal_bytes",
+          "expr": "node_memory_MemTotal_bytes{instance=\"${node:raw}\"}",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -1052,7 +1052,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "node_memory_SwapTotal_bytes",
+          "expr": "node_memory_SwapTotal_bytes{instance=\"${node:raw}\"}",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -1177,7 +1177,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "100 - (avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[$__rate_interval])) * 100)",
+          "expr": "100 - (avg by (instance) (rate(node_cpu_seconds_total{instance=\"${node:raw}\",mode=\"idle\"}[$__rate_interval])) * 100)",
           "format": "time_series",
           "hide": true,
           "interval": "",
@@ -1192,7 +1192,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "(sum by(instance) (irate(node_cpu_seconds_total{mode!=\"idle\"}[$__rate_interval])) / on(instance) group_left sum by (instance)((irate(node_cpu_seconds_total[$__rate_interval])))) * 100",
+          "expr": "(sum by(instance) (irate(node_cpu_seconds_total{instance=\"${node:raw}\",mode!=\"idle\"}[$__rate_interval])) / on(instance) group_left sum by (instance)((irate(node_cpu_seconds_total{instance=\"${node:raw}\"}[$__rate_interval])))) * 100",
           "hide": false,
           "legendFormat": "__auto",
           "range": true,
@@ -1309,7 +1309,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "node_thermal_zone_temp{type=\"cpu-thermal\"}",
+          "expr": "node_thermal_zone_temp{instance=\"${node:raw}\",type=\"cpu-thermal\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -1406,7 +1406,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "100 - ((node_filesystem_avail_bytes{fstype!=\"rootfs\",mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{fstype!=\"rootfs\",mountpoint=\"/\"})",
+          "expr": "100 - ((node_filesystem_avail_bytes{instance=\"${node:raw}\",fstype!=\"rootfs\",mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"${node:raw}\",fstype!=\"rootfs\",mountpoint=\"/\"})",
           "hide": false,
           "interval": "",
           "legendFormat": "HDD",
@@ -1828,7 +1828,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "irate(node_disk_read_bytes_total[$__rate_interval])",
+          "expr": "irate(node_disk_read_bytes_total{instance=\"${node:raw}\"}[$__rate_interval])",
           "hide": false,
           "interval": "",
           "intervalFactor": 1,
@@ -1844,7 +1844,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "- irate(node_disk_written_bytes_total[$__rate_interval])",
+          "expr": "- irate(node_disk_written_bytes_total{instance=\"${node:raw}\"}[$__rate_interval])",
           "hide": false,
           "interval": "",
           "intervalFactor": 1,
@@ -1860,7 +1860,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "irate(node_disk_io_time_seconds_total[$__rate_interval])",
+          "expr": "irate(node_disk_io_time_seconds_total{instance=\"${node:raw}\"}[$__rate_interval])",
           "hide": true,
           "interval": "",
           "legendFormat": "{{device}} - io time",
@@ -1985,7 +1985,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes",
+          "expr": "node_memory_MemTotal_bytes{instance=\"${node:raw}\"} - node_memory_MemAvailable_bytes{instance=\"${node:raw}\"}",
           "interval": "",
           "legendFormat": "RAM",
           "range": true,
@@ -2095,7 +2095,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(container_network_receive_bytes_total{id=\"/\"}[$__rate_interval])) by (id)",
+          "expr": "sum(rate(container_network_receive_bytes_total{instance=\"${cadvisor:raw}\",id=\"/\"}[$__rate_interval])) by (id)",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -2112,7 +2112,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "- sum(rate(container_network_transmit_bytes_total{id=\"/\"}[$__rate_interval])) by (id)",
+          "expr": "- sum(rate(container_network_transmit_bytes_total{instance=\"${cadvisor:raw}\",id=\"/\"}[$__rate_interval])) by (id)",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -2226,7 +2226,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{name=~\".+\"}[$__rate_interval])) by (name) *100",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{instance=\"${cadvisor:raw}\",name=~\".+\"}[$__rate_interval])) by (name) *100",
           "hide": false,
           "interval": "",
           "legendFormat": "{{name}}",
@@ -2323,7 +2323,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "container_memory_usage_bytes{name!=\"\"}",
+          "expr": "container_memory_usage_bytes{instance=\"${cadvisor:raw}\",name!=\"\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -2339,7 +2339,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "container_spec_memory_limit_bytes{name!=\"\"}",
+          "expr": "container_spec_memory_limit_bytes{instance=\"${cadvisor:raw}\",name!=\"\"}",
           "format": "time_series",
           "hide": true,
           "interval": "",
@@ -2437,7 +2437,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_rss{name!=\"\"}) by (name)",
+          "expr": "sum(container_memory_rss{instance=\"${cadvisor:raw}\",name!=\"\"}) by (name)",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -2453,7 +2453,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "container_memory_usage_bytes{name=~\".+\"}",
+          "expr": "container_memory_usage_bytes{instance=\"${cadvisor:raw}\",name=~\".+\"}",
           "format": "time_series",
           "hide": true,
           "intervalFactor": 2,
@@ -2553,7 +2553,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_network_receive_bytes_total{name=~\".+\"}[$__rate_interval])) by (name)",
+          "expr": "sum(rate(container_network_receive_bytes_total{instance=\"${cadvisor:raw}\",name=~\".+\"}[$__rate_interval])) by (name)",
           "hide": false,
           "interval": "",
           "legendFormat": "{{name}}",
@@ -2651,7 +2651,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_network_transmit_bytes_total{name=~\".+\"}[$__rate_interval])) by (name)",
+          "expr": "sum(rate(container_network_transmit_bytes_total{instance=\"${cadvisor:raw}\",name=~\".+\"}[$__rate_interval])) by (name)",
           "interval": "",
           "legendFormat": "{{name}}",
           "range": true,
@@ -2746,7 +2746,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum without (dc,from,id,csv) (irate(container_fs_writes_bytes_total{image!=\"\",device!~\"/dev/dm.*\"}[$__rate_interval]))",
+          "expr": "sum without (dc,from,id,csv) (irate(container_fs_writes_bytes_total{instance=\"${cadvisor:raw}\",image!=\"\",device!~\"/dev/dm.*\"}[$__rate_interval]))",
           "interval": "",
           "intervalFactor": 1,
           "legendFormat": "{{name}}",
@@ -2842,7 +2842,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum without (dc,from,id,csv) (irate(container_fs_reads_bytes_total{image!=\"\",device!~\"/dev/dm.*\"}[$__rate_interval]))",
+          "expr": "sum without (dc,from,id,csv) (irate(container_fs_reads_bytes_total{instance=\"${cadvisor:raw}\",image!=\"\",device!~\"/dev/dm.*\"}[$__rate_interval]))",
           "interval": "",
           "intervalFactor": 1,
           "legendFormat": "{{name}}",
@@ -2948,7 +2948,7 @@
             "uid": "t4f0shgRk"
           },
           "editorMode": "code",
-          "expr": "(time() - container_start_time_seconds{name=~\".+\"})/86400",
+          "expr": "(time() - container_start_time_seconds{instance=\"${cadvisor:raw}\",name=~\".+\"})/86400",
           "format": "table",
           "instant": true,
           "interval": "",
@@ -2999,7 +2999,54 @@
   "style": "dark",
   "tags": [],
   "templating": {
-    "list": []
+    "list": [
+      {
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "t4f0shgRk"
+        },
+        "definition": "query_result(group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\"}))",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Raspberry Pi",
+        "multi": false,
+        "name": "node",
+        "options": [],
+        "query": {
+          "query": "query_result(group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\"}))",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 2,
+        "regex": "/instance=\"([^\"]+)\"/",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "t4f0shgRk"
+        },
+        "definition": "query_result(group by (instance) ((group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range])) and on(instance) group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"})) or (label_replace(label_replace(label_replace(group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range])),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\"),\"host\",\"node-exporter\",\"instance\",\"cadvisor(:[0-9]+)?\") and on(host) label_replace(label_replace(group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"}),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\") and on(host) (count by (host) (label_replace(label_replace(label_replace(group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range])),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\"),\"host\",\"node-exporter\",\"instance\",\"cadvisor(:[0-9]+)?\")) == 1) and on(host) (count by (host) (label_replace(label_replace(group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\"}),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\")) == 1) unless on(host) label_replace(label_replace(label_replace((max_over_time(up[$__range]) == 0 and on(job) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\"} or last_over_time(container_last_seen{id=\"/\"}[$__range]))),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\"),\"host\",\"node-exporter\",\"instance\",\"cadvisor(:[0-9]+)?\")) or (group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range])) and on() group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"}) and on() (count(group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range]))) == 1) and on() (count(group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\"})) == 1) and on() (last_over_time(up[$__range]) and on(job,instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"})) unless on() (last_over_time(up[$__range]) unless on(job,instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"} or last_over_time(container_last_seen{id=\"/\"}[$__range]) or last_over_time({__name__=~\".+_build_info\",__name__!~\"(node_exporter|go)_build_info\"}[$__range]))))))",
+        "description": "cAdvisor instance that runs on the selected Raspberry Pi. Empty when there is none.",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "cadvisor",
+        "options": [],
+        "query": {
+          "query": "query_result(group by (instance) ((group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range])) and on(instance) group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"})) or (label_replace(label_replace(label_replace(group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range])),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\"),\"host\",\"node-exporter\",\"instance\",\"cadvisor(:[0-9]+)?\") and on(host) label_replace(label_replace(group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"}),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\") and on(host) (count by (host) (label_replace(label_replace(label_replace(group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range])),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\"),\"host\",\"node-exporter\",\"instance\",\"cadvisor(:[0-9]+)?\")) == 1) and on(host) (count by (host) (label_replace(label_replace(group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\"}),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\")) == 1) unless on(host) label_replace(label_replace(label_replace((max_over_time(up[$__range]) == 0 and on(job) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\"} or last_over_time(container_last_seen{id=\"/\"}[$__range]))),\"host\",\"$1\",\"instance\",\"(.*)\"),\"host\",\"$1\",\"instance\",\"([^:]+|\\\\[.+\\\\]):[0-9]+\"),\"host\",\"node-exporter\",\"instance\",\"cadvisor(:[0-9]+)?\")) or (group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range])) and on() group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"}) and on() (count(group by (instance) (last_over_time(container_last_seen{id=\"/\"}[$__range]))) == 1) and on() (count(group by (instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\"})) == 1) and on() (last_over_time(up[$__range]) and on(job,instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"})) unless on() (last_over_time(up[$__range]) unless on(job,instance) (last_over_time({__name__=~\"node_exporter_build_info|node_memory_MemTotal_bytes\",instance=\"${node:raw}\"}[$__range]) or {__name__=~\"node_(boot|cpu|disk|filesystem|load|memory|thermal|time).+\",instance=\"${node:raw}\"} or last_over_time(container_last_seen{id=\"/\"}[$__range]) or last_over_time({__name__=~\".+_build_info\",__name__!~\"(node_exporter|go)_build_info\"}[$__range]))))))",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 2,
+        "regex": "/instance=\"([^\"]+)\"/",
+        "skipUrlSync": true,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
   },
   "time": {
     "from": "now-3h",
