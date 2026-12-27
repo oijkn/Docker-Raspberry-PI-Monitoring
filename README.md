@@ -74,6 +74,79 @@ View the logs of a specific container by running the following command:
 docker logs -f <container-name>
 ```
 
+## Monitor Several Raspberry Pis
+
+The `Raspberry Pi` menu at the top of the dashboard selects which Raspberry Pi is shown. With a single Raspberry Pi, there is nothing to change.
+
+To add another one, for example `192.168.1.11`:
+
+- On the new Raspberry Pi, clone this repository and enter the cloned directory. Then create a `docker-compose.override.yml` file next to `docker-compose.yml`, which opens ports 9100 and 8080 so that Prometheus can reach them.
+```yaml
+services:
+  node-exporter:
+    ports:
+      - "9100:9100"
+  cadvisor:
+    ports:
+      - "8080:8080"
+```
+
+- Still on the new Raspberry Pi, start only these two services.
+```bash
+docker-compose up -d node-exporter cadvisor
+```
+
+- On the Raspberry Pi that runs Prometheus, add the new targets to these two jobs in [prometheus.yml](prometheus/prometheus.yml).
+```yaml
+  - job_name: 'cadvisor'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['cadvisor:8080', '192.168.1.11:8080']
+
+  - job_name: 'node-exporter'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['node-exporter:9100', '192.168.1.11:9100']
+```
+
+- Restart Prometheus, then reload the dashboard page. The new Raspberry Pi is in the menu.
+```bash
+docker-compose restart prometheus
+```
+
+:warning: Ports 9100 and 8080 have no password. Keep them on your local network and never open them on your router.
+
+If the new Raspberry Pi does not run Docker, add only its `node-exporter` target. Its container panels and `Network Traffic` stay empty, because their data comes from cAdvisor.
+
+### Use Readable Names
+
+The menu shows the name that Prometheus gives to each target, such as `192.168.1.11:9100`. To choose another name, set the same `instance` label on both targets of a Raspberry Pi, then restart Prometheus.
+```yaml
+  - job_name: 'cadvisor'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['cadvisor:8080']
+        labels:
+          instance: 'living-room'
+      - targets: ['192.168.1.11:8080']
+        labels:
+          instance: 'bedroom'
+
+  - job_name: 'node-exporter'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          instance: 'living-room'
+      - targets: ['192.168.1.11:9100']
+        labels:
+          instance: 'bedroom'
+```
+
+The data collected before the change stays under the old name. The old name remains in the menu as long as the selected time range contains its data.
+
+If the container panels are empty, check that both targets of that Raspberry Pi have the same address or the same `instance` name.
+
 ## Add Data Sources and Dashboards
 
 Since Grafana v5 has introduced the concept of provisioning, it is possible to automatically add data sources and dashboards to Grafana.
@@ -95,7 +168,7 @@ Or you can follow the steps described in the [Grafana Documentation](https://gra
 
 This dashboard is intended to help you get started with monitoring your Raspberry PI devices. If you have any changes or suggestions, you would like to see, please feel free to open an issue or create a pull request.
 
-Here is a screenshot of the dashboard:
+Here is a screenshot of the dashboard, with sample data:
 ![Grafana Dashboard](grafana/screenshots/dashboard.png)
 
 ## License
