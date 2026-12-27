@@ -147,7 +147,7 @@ Give each Raspberry Pi a different name, without double quotes (`"`) or backslas
 
 The data collected before the change stays under the old name. The old name remains in the menu as long as the selected time range contains its data.
 
-If the container panels are empty, check that both targets of that Raspberry Pi have the same address or the same `instance` name. When the dashboard cannot tell which cAdvisor belongs to the selected Raspberry Pi, it shows no container data. This happens for example when several Raspberry Pis share one address with different ports. Giving both targets the same `instance` name solves it.
+If the container panels are empty, check that both targets of that Raspberry Pi have the same address or the same `instance` name. When the dashboard cannot tell which cAdvisor belongs to the selected Raspberry Pi, it shows no container data. This happens for example when several Raspberry Pis share one address with different ports, or when the names are unrelated and Prometheus also monitors a target that the dashboard does not recognize. Giving both targets the same `instance` name solves it.
 
 ## Add Data Sources and Dashboards
 
