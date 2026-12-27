@@ -96,7 +96,7 @@ services:
 docker-compose up -d node-exporter cadvisor
 ```
 
-- On the Raspberry Pi that runs Prometheus, add the new targets to these two jobs in [prometheus.yml](prometheus/prometheus.yml).
+- On the Raspberry Pi that runs Prometheus, add the new targets to these two jobs in [prometheus.yml](prometheus/prometheus.yml). Editing this file may require `sudo`, because the installation gives the folder to another user.
 ```yaml
   - job_name: 'cadvisor'
     scrape_interval: 5s
