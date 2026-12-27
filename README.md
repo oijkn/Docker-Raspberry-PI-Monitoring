@@ -143,7 +143,7 @@ The menu shows the name that Prometheus gives to each target, such as `192.168.1
           instance: 'bedroom'
 ```
 
-Give each Raspberry Pi a different name, without double quotes (`"`) or backslashes (`\`).
+Give each Raspberry Pi a different name, without colons (`:`), double quotes (`"`) or backslashes (`\`).
 
 The data collected before the change stays under the old name. The old name remains in the menu as long as the selected time range contains its data.
 
