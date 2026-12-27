@@ -80,15 +80,15 @@ The `Raspberry Pi` menu at the top of the dashboard selects which Raspberry Pi i
 
 To add another one, for example `192.168.1.11`:
 
-- On the new Raspberry Pi, clone this repository and enter the cloned directory. Then create a `docker-compose.override.yml` file next to `docker-compose.yml`, which opens ports 9100 and 8080 so that Prometheus can reach them.
+- On the new Raspberry Pi, clone this repository and enter the cloned directory. Then create a `docker-compose.override.yml` file next to `docker-compose.yml`, which opens ports 9100 and 8080 so that Prometheus can reach them. Replace `192.168.1.11` with the address of this new Raspberry Pi on your local network, and make sure that it does not change, for example with a DHCP reservation on your router.
 ```yaml
 services:
   node-exporter:
     ports:
-      - "9100:9100"
+      - "192.168.1.11:9100:9100"
   cadvisor:
     ports:
-      - "8080:8080"
+      - "192.168.1.11:8080:8080"
 ```
 
 - Still on the new Raspberry Pi, start only these two services.
@@ -114,7 +114,7 @@ docker-compose up -d node-exporter cadvisor
 docker-compose restart prometheus
 ```
 
-:warning: Ports 9100 and 8080 have no password. Keep them on your local network and never open them on your router.
+:warning: Ports 9100 and 8080 have no password, so every device on your local network can read them. Never open them on your router, and keep the address in front of the ports: without it, Docker opens them on all the addresses of the Raspberry Pi, IPv6 included, even if `ufw` blocks them. To let only the Prometheus server in, see [Docker and firewalls](https://docs.docker.com/network/packet-filtering-firewalls/).
 
 If the new Raspberry Pi does not run Docker, add only its `node-exporter` target. Its container panels and `Network Traffic` stay empty, because their data comes from cAdvisor.
 
@@ -143,9 +143,11 @@ The menu shows the name that Prometheus gives to each target, such as `192.168.1
           instance: 'bedroom'
 ```
 
+Give each Raspberry Pi a different name, without double quotes (`"`) or backslashes (`\`).
+
 The data collected before the change stays under the old name. The old name remains in the menu as long as the selected time range contains its data.
 
-If the container panels are empty, check that both targets of that Raspberry Pi have the same address or the same `instance` name.
+If the container panels are empty, check that both targets of that Raspberry Pi have the same address or the same `instance` name. When the dashboard cannot tell which cAdvisor belongs to the selected Raspberry Pi, it shows no container data. This happens for example when several Raspberry Pis share one address with different ports. Giving both targets the same `instance` name solves it.
 
 ## Add Data Sources and Dashboards
 
